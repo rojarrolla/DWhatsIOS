@@ -1,0 +1,417 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		B10100000000000000000001 /* DWhatsApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F20100000000000000000001 /* DWhatsApp.swift */; };
+		B10100000000000000000002 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F20100000000000000000002 /* ContentView.swift */; };
+		B10100000000000000000003 /* CountryCode.swift in Sources */ = {isa = PBXBuildFile; fileRef = F20100000000000000000003 /* CountryCode.swift */; };
+		B10100000000000000000004 /* CountryCodeData.swift in Sources */ = {isa = PBXBuildFile; fileRef = F20100000000000000000004 /* CountryCodeData.swift */; };
+		B10100000000000000000005 /* WhatsAppHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = F20100000000000000000005 /* WhatsAppHelper.swift */; };
+		B10100000000000000000006 /* OcrService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F20100000000000000000006 /* OcrService.swift */; };
+		B10100000000000000000007 /* SubscriptionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F20100000000000000000007 /* SubscriptionService.swift */; };
+		B10100000000000000000008 /* PersistenceController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F20100000000000000000008 /* PersistenceController.swift */; };
+		B10100000000000000000009 /* LocaleHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = F20100000000000000000009 /* LocaleHelper.swift */; };
+		B1010000000000000000000A /* SplashView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2010000000000000000000A /* SplashView.swift */; };
+		B1010000000000000000000B /* HistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2010000000000000000000B /* HistoryView.swift */; };
+		B1010000000000000000000C /* TemplatesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2010000000000000000000C /* TemplatesView.swift */; };
+		B1010000000000000000000D /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2010000000000000000000D /* SettingsView.swift */; };
+		B1010000000000000000000E /* AboutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2010000000000000000000E /* AboutView.swift */; };
+		B1010000000000000000000F /* SubscriptionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2010000000000000000000F /* SubscriptionView.swift */; };
+		B10100000000000000000010 /* ScannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F20100000000000000000010 /* ScannerView.swift */; };
+		B10100000000000000000011 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F20100000000000000000011 /* Assets.xcassets */; };
+		B10100000000000000000012 /* DWhatsModel.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = F20100000000000000000012 /* DWhatsModel.xcdatamodeld */; };
+		B10100000000000000000015 /* PhoneNumberRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = F20100000000000000000017 /* PhoneNumberRepository.swift */; };
+		B10100000000000000000016 /* MessageTemplateRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = F20100000000000000000018 /* MessageTemplateRepository.swift */; };
+		B10100000000000000000013 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = F20100000000000000000013 /* Localizable.strings */; };
+		B10100000000000000000014 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = F20100000000000000000014 /* Localizable.strings */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		F20100000000000000000001 /* DWhatsApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DWhatsApp.swift; sourceTree = "<group>"; };
+		F20100000000000000000002 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		F20100000000000000000003 /* CountryCode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CountryCode.swift; sourceTree = "<group>"; };
+		F20100000000000000000004 /* CountryCodeData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CountryCodeData.swift; sourceTree = "<group>"; };
+		F20100000000000000000005 /* WhatsAppHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhatsAppHelper.swift; sourceTree = "<group>"; };
+		F20100000000000000000006 /* OcrService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OcrService.swift; sourceTree = "<group>"; };
+		F20100000000000000000007 /* SubscriptionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubscriptionService.swift; sourceTree = "<group>"; };
+		F20100000000000000000008 /* PersistenceController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersistenceController.swift; sourceTree = "<group>"; };
+		F20100000000000000000017 /* PhoneNumberRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneNumberRepository.swift; sourceTree = "<group>"; };
+		F20100000000000000000018 /* MessageTemplateRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageTemplateRepository.swift; sourceTree = "<group>"; };
+		F20100000000000000000009 /* LocaleHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocaleHelper.swift; sourceTree = "<group>"; };
+		F2010000000000000000000A /* SplashView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplashView.swift; sourceTree = "<group>"; };
+		F2010000000000000000000B /* HistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryView.swift; sourceTree = "<group>"; };
+		F2010000000000000000000C /* TemplatesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemplatesView.swift; sourceTree = "<group>"; };
+		F2010000000000000000000D /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		F2010000000000000000000E /* AboutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutView.swift; sourceTree = "<group>"; };
+		F2010000000000000000000F /* SubscriptionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubscriptionView.swift; sourceTree = "<group>"; };
+		F20100000000000000000010 /* ScannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScannerView.swift; sourceTree = "<group>"; };
+		F20100000000000000000011 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		F20100000000000000000013 /* Localizable.strings */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = Localizable.strings; path = Localizable.strings; sourceTree = "<group>"; };
+		F20100000000000000000014 /* Localizable.strings */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = Localizable.strings; path = Localizable.strings; sourceTree = "<group>"; };
+		F20100000000000000000099 /* DWhats.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DWhats.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		D50100000000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		G00100000000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				G00100000000000000000002 /* DWhats */,
+				G00100000000000000000099 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		G00100000000000000000002 /* DWhats */ = {
+			isa = PBXGroup;
+			children = (
+				F20100000000000000000001 /* DWhatsApp.swift */,
+				F20100000000000000000002 /* ContentView.swift */,
+				G00100000000000000000003 /* Models */,
+				G00100000000000000000004 /* Services */,
+				G00100000000000000000005 /* Persistence */,
+				G00100000000000000000006 /* Util */,
+				G00100000000000000000007 /* Views */,
+				G00100000000000000000008 /* Resources */,
+			);
+			path = DWhats;
+			sourceTree = "<group>";
+		};
+		G00100000000000000000003 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				F20100000000000000000003 /* CountryCode.swift */,
+				F20100000000000000000004 /* CountryCodeData.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		G00100000000000000000004 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				F20100000000000000000005 /* WhatsAppHelper.swift */,
+				F20100000000000000000006 /* OcrService.swift */,
+				F20100000000000000000007 /* SubscriptionService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		G00100000000000000000005 /* Persistence */ = {
+			isa = PBXGroup;
+			children = (
+				F20100000000000000000008 /* PersistenceController.swift */,
+				F20100000000000000000017 /* PhoneNumberRepository.swift */,
+				F20100000000000000000018 /* MessageTemplateRepository.swift */,
+				F20100000000000000000012 /* DWhatsModel.xcdatamodeld */,
+			);
+			path = Persistence;
+			sourceTree = "<group>";
+		};
+		G00100000000000000000006 /* Util */ = {
+			isa = PBXGroup;
+			children = (
+				F20100000000000000000009 /* LocaleHelper.swift */,
+			);
+			path = Util;
+			sourceTree = "<group>";
+		};
+		G00100000000000000000007 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				F2010000000000000000000A /* SplashView.swift */,
+				F2010000000000000000000B /* HistoryView.swift */,
+				F2010000000000000000000C /* TemplatesView.swift */,
+				F2010000000000000000000D /* SettingsView.swift */,
+				F2010000000000000000000E /* AboutView.swift */,
+				F2010000000000000000000F /* SubscriptionView.swift */,
+				F20100000000000000000010 /* ScannerView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		G00100000000000000000008 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				F20100000000000000000011 /* Assets.xcassets */,
+				G00100000000000000000009 /* en.lproj */,
+				G0010000000000000000000A /* es.lproj */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		G00100000000000000000009 /* en.lproj */ = {
+			isa = PBXGroup;
+			children = (
+				F20100000000000000000013 /* Localizable.strings */,
+			);
+			path = en.lproj;
+			sourceTree = "<group>";
+		};
+		G0010000000000000000000A /* es.lproj */ = {
+			isa = PBXGroup;
+			children = (
+				F20100000000000000000014 /* Localizable.strings */,
+			);
+			path = es.lproj;
+			sourceTree = "<group>";
+		};
+		G00100000000000000000099 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				F20100000000000000000099 /* DWhats.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		T00100000000000000000001 /* DWhats */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C00100000000000000000002 /* Build configuration list for PBXNativeTarget "DWhats" */;
+			buildPhases = (
+				C10100000000000000000001 /* Sources */,
+				D50100000000000000000001 /* Frameworks */,
+				R10100000000000000000001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = DWhats;
+			productName = DWhats;
+			productReference = F20100000000000000000099 /* DWhats.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		P00100000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1420;
+				LastUpgradeCheck = 1420;
+			};
+			buildConfigurationList = C00100000000000000000001 /* Build configuration list for PBXProject "DWhats" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				es,
+				Base,
+			);
+			mainGroup = G00100000000000000000001;
+			productRefGroup = G00100000000000000000099 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				T00100000000000000000001 /* DWhats */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		R10100000000000000000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B10100000000000000000011 /* Assets.xcassets in Resources */,
+				B10100000000000000000013 /* Localizable.strings in Resources */,
+				B10100000000000000000014 /* Localizable.strings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		C10100000000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B10100000000000000000001 /* DWhatsApp.swift in Sources */,
+				B10100000000000000000002 /* ContentView.swift in Sources */,
+				B10100000000000000000003 /* CountryCode.swift in Sources */,
+				B10100000000000000000004 /* CountryCodeData.swift in Sources */,
+				B10100000000000000000005 /* WhatsAppHelper.swift in Sources */,
+				B10100000000000000000006 /* OcrService.swift in Sources */,
+				B10100000000000000000007 /* SubscriptionService.swift in Sources */,
+				B10100000000000000000008 /* PersistenceController.swift in Sources */,
+				B10100000000000000000015 /* PhoneNumberRepository.swift in Sources */,
+				B10100000000000000000016 /* MessageTemplateRepository.swift in Sources */,
+				B10100000000000000000009 /* LocaleHelper.swift in Sources */,
+				B1010000000000000000000A /* SplashView.swift in Sources */,
+				B1010000000000000000000B /* HistoryView.swift in Sources */,
+				B1010000000000000000000C /* TemplatesView.swift in Sources */,
+				B1010000000000000000000D /* SettingsView.swift in Sources */,
+				B1010000000000000000000E /* AboutView.swift in Sources */,
+				B1010000000000000000000F /* SubscriptionView.swift in Sources */,
+				B10100000000000000000010 /* ScannerView.swift in Sources */,
+				B10100000000000000000012 /* DWhatsModel.xcdatamodeld in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		X00100000000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		X00100000000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_OPTIMIZATION_LEVEL = s;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		X00100000000000000000003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = DWhats/Resources/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "DWhats!";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.dwhats.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		X00100000000000000000004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = DWhats/Resources/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "DWhats!";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.dwhats.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		C00100000000000000000001 /* Build configuration list for PBXProject "DWhats" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				X00100000000000000000001 /* Debug */,
+				X00100000000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C00100000000000000000002 /* Build configuration list for PBXNativeTarget "DWhats" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				X00100000000000000000003 /* Debug */,
+				X00100000000000000000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCVersionGroup section */
+		F20100000000000000000012 /* DWhatsModel.xcdatamodeld */ = {
+			isa = XCVersionGroup;
+			children = (
+				F20100000000000000000015 /* DWhatsModel.xcdatamodel */,
+			);
+			currentVersion = F20100000000000000000015 /* DWhatsModel.xcdatamodel */;
+			path = DWhatsModel.xcdatamodeld;
+			sourceTree = "<group>";
+			versionGroupType = wrapper.xcdatamodel;
+		};
+		F20100000000000000000015 /* DWhatsModel.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = DWhatsModel.xcdatamodel; sourceTree = "<group>"; };
+/* End XCVersionGroup section */
+	};
+	rootObject = P00100000000000000000001 /* Project object */;
+}

@@ -1,0 +1,62 @@
+/* DWhats! - English */
+
+"app_name" = "DWhats!";
+"enter_number" = "Enter number";
+"enter_number_hint" = "Number only (without country code)";
+"open_chat" = "Open chat";
+"please_enter_number" = "Please enter a number";
+"whatsapp_not_found" = "WhatsApp not found";
+"error_invalid_number" = "Invalid number";
+"ok" = "OK";
+"cancel" = "Cancel";
+"country_label" = "Country";
+"search_country" = "Search country";
+"select_country" = "Select country";
+
+"history" = "History";
+"templates" = "Templates";
+"settings" = "Settings";
+"about" = "About";
+"subscription_title" = "Premium Subscription";
+
+"pinned_numbers" = "Pinned numbers";
+"recent_numbers" = "Recent numbers";
+"no_templates" = "No saved templates";
+"message_templates" = "Message templates";
+"add_template" = "Add template";
+"template_name" = "Name";
+"template_name_hint" = "e.g. Greeting";
+"template_message" = "Message";
+"template_message_hint" = "Message text";
+"save" = "Save";
+
+"general_settings" = "General settings";
+"theme_settings" = "Theme";
+"theme_light" = "Light";
+"theme_dark" = "Dark";
+"theme_system" = "System";
+"language_settings" = "Language";
+"language_english" = "English";
+"language_spanish" = "Español";
+"about_section" = "About";
+"about_title" = "About DWhats!";
+"about_description" = "App to start WhatsApp chats without saving contacts";
+"about_developer" = "Developed by Rodrigo Javier Rodríguez Llamas - Coba Networks - Copyright 2025";
+"clear_all_data" = "Clear all data";
+"privacy_settings" = "Privacy";
+
+"north_america" = "North America";
+"south_america" = "South America";
+"europe" = "Europe";
+"asia" = "Asia";
+"central_america" = "Central America";
+
+"scanner_title" = "Scan number";
+"scanner_instructions" = "Place the phone number within the frame to scan it.";
+
+"premium_benefits" = "Unlimited OCR, full history, advanced templates and no ads.";
+"premium_description" = "Unlock all advanced features.";
+"choose_subscription_plan" = "Choose your plan";
+"subscribe_monthly" = "Subscribe Monthly";
+"subscribe_yearly" = "Subscribe Yearly";
+"restore_purchases" = "Restore Purchases";

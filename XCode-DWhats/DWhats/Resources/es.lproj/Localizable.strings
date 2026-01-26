@@ -1,0 +1,62 @@
+/* DWhats! - Español */
+
+"app_name" = "DWhats!";
+"enter_number" = "Ingresa el número";
+"enter_number_hint" = "Solo el número (sin código de país)";
+"open_chat" = "Abrir chat";
+"please_enter_number" = "Por favor, ingresa un número";
+"whatsapp_not_found" = "No se encontró WhatsApp instalado";
+"error_invalid_number" = "Número inválido";
+"ok" = "Aceptar";
+"cancel" = "Cancelar";
+"country_label" = "País";
+"search_country" = "Buscar país";
+"select_country" = "Seleccionar país";
+
+"history" = "Historial";
+"templates" = "Plantillas";
+"settings" = "Configuración";
+"about" = "Acerca de";
+"subscription_title" = "Suscripción Premium";
+
+"pinned_numbers" = "Números fijados";
+"recent_numbers" = "Números recientes";
+"no_templates" = "No hay plantillas guardadas";
+"message_templates" = "Plantillas de mensaje";
+"add_template" = "Agregar plantilla";
+"template_name" = "Nombre";
+"template_name_hint" = "Ej. Saludo";
+"template_message" = "Mensaje";
+"template_message_hint" = "Texto del mensaje";
+"save" = "Guardar";
+
+"general_settings" = "Configuración general";
+"theme_settings" = "Tema";
+"theme_light" = "Claro";
+"theme_dark" = "Oscuro";
+"theme_system" = "Sistema";
+"language_settings" = "Idioma";
+"language_english" = "English";
+"language_spanish" = "Español";
+"about_section" = "Acerca de";
+"about_title" = "Acerca de DWhats!";
+"about_description" = "Aplicación para iniciar chats de WhatsApp sin guardar contactos";
+"about_developer" = "Desarrollado por Rodrigo Javier Rodríguez Llamas - Coba Networks - Copyright 2025";
+"clear_all_data" = "Limpiar todos los datos";
+"privacy_settings" = "Privacidad";
+
+"north_america" = "América del Norte";
+"south_america" = "América del Sur";
+"europe" = "Europa";
+"asia" = "Asia";
+"central_america" = "América Central";
+
+"scanner_title" = "Escanear número";
+"scanner_instructions" = "Coloca el número de teléfono dentro del recuadro para escanearlo.";
+
+"premium_benefits" = "OCR ilimitado, historial completo, plantillas avanzadas y sin anuncios.";
+"premium_description" = "Desbloquea todas las funciones avanzadas.";
+"choose_subscription_plan" = "Elige tu plan";
+"subscribe_monthly" = "Suscribirse Mensual";
+"subscribe_yearly" = "Suscribirse Anual";
+"restore_purchases" = "Restaurar Compras";

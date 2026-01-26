@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDisplayName</key>
+    <string>DWhats!</string>
+    <key>LSApplicationQueriesSchemes</key>
+    <array>
+        <string>whatsapp</string>
+        <string>https</string>
+    </array>
+    <key>NSCameraUsageDescription</key>
+    <string>DWhats! needs camera access to scan phone numbers.</string>
+    <key>NSPhotoLibraryUsageDescription</key>
+    <string>DWhats! needs photo library access to recognize numbers from images.</string>
+</dict>
+</plist>
