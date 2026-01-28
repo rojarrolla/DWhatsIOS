@@ -9,6 +9,15 @@ import CoreData
 
 enum PhoneNumberRepository {
 
+    private static func save(_ context: NSManagedObjectContext) {
+        guard context.hasChanges else { return }
+        do {
+            try context.save()
+        } catch {
+            print("Core Data: error guardando PhoneNumber: \(error)")
+        }
+    }
+
     // MARK: - Fetch requests (para @FetchRequest o uso manual)
 
     static func fetchRequestAll() -> NSFetchRequest<NSManagedObject> {
@@ -67,24 +76,28 @@ enum PhoneNumberRepository {
             obj.setValue(Date(), forKey: "lastUsed")
             obj.setValue(1, forKey: "useCount")
         }
-        try? context.save()
+        save(context)
     }
 
     static func delete(_ context: NSManagedObjectContext, phoneNumber: NSManagedObject) {
         context.delete(phoneNumber)
-        try? context.save()
+        save(context)
     }
 
     static func deleteAll(_ context: NSManagedObjectContext) {
         let r = NSFetchRequest<NSFetchRequestResult>(entityName: "PhoneNumber")
         let del = NSBatchDeleteRequest(fetchRequest: r)
-        try? context.execute(del)
-        try? context.save()
+        do {
+            try context.execute(del)
+            save(context)
+        } catch {
+            print("Core Data: error borrando PhoneNumber (batch delete): \(error)")
+        }
     }
 
     static func updatePinned(_ context: NSManagedObjectContext, phoneNumber: NSManagedObject, isPinned: Bool) {
         phoneNumber.setValue(isPinned, forKey: "isPinned")
-        try? context.save()
+        save(context)
     }
 
     static func updateUsage(_ context: NSManagedObjectContext, phoneNumber: NSManagedObject) {
@@ -94,6 +107,6 @@ enum PhoneNumberRepository {
         } else {
             phoneNumber.setValue(1, forKey: "useCount")
         }
-        try? context.save()
+        save(context)
     }
 }

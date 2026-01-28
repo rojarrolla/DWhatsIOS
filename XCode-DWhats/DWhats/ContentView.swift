@@ -2,15 +2,17 @@
 //  ContentView.swift
 //  DWhats
 //
-//  Pantalla principal: número, selector de país, Abrir chat. NavigationView (iOS 15)
+//  Pantalla principal: número, selector de país, plantilla opcional, Abrir chat. NavigationView (iOS 15)
 //
 
 import SwiftUI
+import CoreData
 
 struct ContentView: View {
     @State private var numberText = ""
     @State private var selectedCountry = CountryCodeData.getDefault()
-    @State private var selectedTemplate: String?
+    @State private var selectedTemplateObjectID: NSManagedObjectID?
+    @State private var selectedTemplateName: String?
     @State private var showCountryPicker = false
     @State private var showTemplatePicker = false
     @State private var alertMessage: String?
@@ -20,9 +22,26 @@ struct ContentView: View {
     var body: some View {
         NavigationView {
             Form {
+                Section(header: Text("template_optional")) {
+                    Button(action: { showTemplatePicker = true }) {
+                        HStack {
+                            Image(systemName: "bubble.left.and.bubble.right")
+                                .foregroundColor(Color("BrandGreen"))
+                            Text(selectedTemplateName ?? "no_template")
+                                .foregroundColor(Color("BrandGreen"))
+                            Spacer()
+                            Image(systemName: "chevron.right")
+                                .foregroundColor(.secondary)
+                        }
+                    }
+                    .listRowBackground(Color("CardGreen"))
+                }
+
                 Section(header: Text("country_label")) {
                     Button(action: { showCountryPicker = true }) {
                         HStack {
+                            Image(systemName: "location.fill")
+                                .foregroundColor(Color("BrandGreen"))
                             Text(selectedCountry.flag)
                             Text(CountryCodeData.localizedName(for: selectedCountry.code, isEnglish: LocaleHelper.isEnglish))
                             Spacer()
@@ -30,31 +49,72 @@ struct ContentView: View {
                                 .foregroundColor(.secondary)
                         }
                     }
+                    .listRowBackground(Color("CardGreen"))
+                }
+
+                Section {
+                    NavigationLink(destination: ScannerView()) {
+                        HStack {
+                            Image(systemName: "camera.fill")
+                                .foregroundColor(Color("BrandGreen"))
+                            Text("scanner_title")
+                                .foregroundColor(Color("BrandGreen"))
+                        }
+                    }
+                    .listRowBackground(Color("CardGreen"))
                 }
 
                 Section(header: Text("enter_number")) {
-                    TextField("enter_number_hint", text: $numberText)
-                        .keyboardType(.phonePad)
+                    HStack {
+                        Image(systemName: "phone.fill")
+                            .foregroundColor(Color("BrandGreen"))
+                        TextField("enter_number_hint", text: $numberText)
+                            .keyboardType(.phonePad)
+                    }
+                    .listRowBackground(Color("CardGreen"))
                 }
 
                 Section {
                     Button(action: openChat) {
                         HStack {
                             Spacer()
+                            Image(systemName: "bubble.left.and.bubble.right.fill")
                             Text("open_chat")
                             Spacer()
                         }
-                        .padding(.vertical, 8)
+                        .padding(.vertical, 12)
+                        .foregroundColor(.white)
                     }
+                    .listRowBackground(numberText.trimmingCharacters(in: .whitespaces).isEmpty ? Color.gray.opacity(0.3) : Color("BrandGreen"))
                     .disabled(numberText.trimmingCharacters(in: .whitespaces).isEmpty)
                 }
+                .listRowInsets(EdgeInsets(top: 8, leading: 16, bottom: 8, trailing: 16))
+
+                Section(header: HStack {
+                    Image(systemName: "lightbulb.fill")
+                        .foregroundColor(Color("BrandGreen"))
+                    Text("tips_title")
+                        .foregroundColor(Color("BrandGreen"))
+                }) {
+                    VStack(alignment: .leading, spacing: 8) {
+                        tipRow("tip_country_number")
+                        tipRow("tip_country_code")
+                        tipRow("tip_no_contact")
+                        tipRow("tip_templates")
+                        tipRow("tip_history")
+                    }
+                    .padding(.vertical, 4)
+                    .listRowBackground(Color("CardGreen"))
+                }
             }
+            .background(Color(.systemGroupedBackground))
             .navigationTitle("app_name")
             .toolbar {
                 ToolbarItem(placement: .navigationBarLeading) {
                     Menu {
                         NavigationLink(destination: HistoryView()) { Text("history") }
                         NavigationLink(destination: TemplatesView()) { Text("templates") }
+                        NavigationLink(destination: ScannerView()) { Text("scanner_title") }
                         NavigationLink(destination: SubscriptionView()) { Text("subscription_title") }
                     } label: { Image(systemName: "line.3.horizontal") }
                 }
@@ -67,16 +127,30 @@ struct ContentView: View {
             .sheet(isPresented: $showCountryPicker) {
                 CountryPickerView(selected: $selectedCountry)
             }
+            .sheet(isPresented: $showTemplatePicker) {
+                TemplatePickerSheet(
+                    selectedObjectID: $selectedTemplateObjectID,
+                    selectedName: $selectedTemplateName
+                )
+                .environment(\.managedObjectContext, viewContext)
+            }
             .alert("app_name", isPresented: $showAlert) {
                 Button("ok", role: .cancel) { }
             } message: {
-                Text(alertMessage ?? "")
+                Text(LocalizedStringKey(alertMessage ?? ""))
             }
         }
         .navigationViewStyle(StackNavigationViewStyle())
     }
 
     private func openChat() {
+        // Comprobar prueba gratuita / suscripción antes de permitir abrir chats
+        if !OcrUsageManager.canUseOcr {
+            alertMessage = "ocr_limit_reached"
+            showAlert = true
+            return
+        }
+
         let n = numberText.trimmingCharacters(in: .whitespaces)
         guard !n.isEmpty else {
             alertMessage = "please_enter_number"
@@ -89,12 +163,22 @@ struct ContentView: View {
             showAlert = true
             return
         }
-        let result = WhatsAppHelper.openWhatsApp(phoneNumber: formatted, message: selectedTemplate)
+
+        _ = OcrUsageManager.useOcr()
+
+        let templateMessage = selectedTemplateObjectID.flatMap { id in
+            MessageTemplateRepository.getByObjectID(viewContext, id: id)?.value(forKey: "message") as? String
+        }
+        let result = WhatsAppHelper.openWhatsApp(phoneNumber: formatted, message: templateMessage)
         switch result {
         case .success:
             saveToHistory(formatted, countryCode: selectedCountry.dialCode)
+            if let id = selectedTemplateObjectID, let obj = MessageTemplateRepository.getByObjectID(viewContext, id: id) {
+                MessageTemplateRepository.incrementUseCount(viewContext, template: obj)
+            }
             numberText = ""
-            selectedTemplate = nil
+            selectedTemplateObjectID = nil
+            selectedTemplateName = nil
         case .invalidNumber:
             alertMessage = "error_invalid_number"
             showAlert = true
@@ -109,6 +193,16 @@ struct ContentView: View {
 
     private func saveToHistory(_ fullNumber: String, countryCode: String) {
         PhoneNumberRepository.addOrUpdate(viewContext, number: fullNumber, countryCode: countryCode)
+    }
+
+    private func tipRow(_ key: String) -> some View {
+        HStack(alignment: .top, spacing: 8) {
+            Text("•")
+                .foregroundColor(Color("BrandGreen"))
+            Text(LocalizedStringKey(key))
+                .font(.subheadline)
+                .foregroundColor(.primary)
+        }
     }
 }
 
@@ -177,6 +271,62 @@ struct CountryPickerView: View {
                 Spacer()
                 Text("+\(c.dialCode)")
                     .foregroundColor(.secondary)
+            }
+        }
+    }
+}
+
+// MARK: - Selector de plantilla
+
+struct TemplatePickerSheet: View {
+    @Binding var selectedObjectID: NSManagedObjectID?
+    @Binding var selectedName: String?
+    @Environment(\.managedObjectContext) private var viewContext
+    @Environment(\.dismiss) private var dismiss
+
+    private var templates: [NSManagedObject] {
+        MessageTemplateRepository.getAll(viewContext)
+    }
+
+    var body: some View {
+        NavigationView {
+            List {
+                Button(action: {
+                    selectedObjectID = nil
+                    selectedName = nil
+                    dismiss()
+                }) {
+                    HStack {
+                        Text("no_template")
+                        Spacer()
+                        if selectedObjectID == nil { Image(systemName: "checkmark").foregroundColor(.accentColor) }
+                    }
+                }
+                ForEach(templates, id: \.objectID) { obj in
+                    let name = obj.value(forKey: "name") as? String ?? ""
+                    Button(action: {
+                        selectedObjectID = obj.objectID
+                        selectedName = name
+                        dismiss()
+                    }) {
+                        HStack {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(name).font(.headline)
+                                if let msg = obj.value(forKey: "message") as? String, !msg.isEmpty {
+                                    Text(msg).font(.caption).foregroundColor(.secondary).lineLimit(1)
+                                }
+                            }
+                            Spacer()
+                            if selectedObjectID == obj.objectID { Image(systemName: "checkmark").foregroundColor(.accentColor) }
+                        }
+                    }
+                }
+            }
+            .navigationTitle("message_templates")
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("cancel") { dismiss() }
+                }
             }
         }
     }

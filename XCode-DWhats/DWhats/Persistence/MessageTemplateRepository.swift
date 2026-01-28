@@ -9,6 +9,15 @@ import CoreData
 
 enum MessageTemplateRepository {
 
+    private static func save(_ context: NSManagedObjectContext) {
+        guard context.hasChanges else { return }
+        do {
+            try context.save()
+        } catch {
+            print("Core Data: error guardando MessageTemplate: \(error)")
+        }
+    }
+
     // MARK: - Fetch request (para @FetchRequest o uso manual)
 
     static func fetchRequestAll() -> NSFetchRequest<NSManagedObject> {
@@ -42,26 +51,30 @@ enum MessageTemplateRepository {
         obj.setValue(m, forKey: "message")
         obj.setValue(Date(), forKey: "createdAt")
         obj.setValue(0, forKey: "useCount")
-        try? context.save()
+        save(context)
         return obj
     }
 
     static func update(_ context: NSManagedObjectContext, template: NSManagedObject, name: String, message: String) {
         template.setValue(name.trimmingCharacters(in: .whitespaces), forKey: "name")
         template.setValue(message.trimmingCharacters(in: .whitespaces), forKey: "message")
-        try? context.save()
+        save(context)
     }
 
     static func delete(_ context: NSManagedObjectContext, template: NSManagedObject) {
         context.delete(template)
-        try? context.save()
+        save(context)
     }
 
     static func deleteAll(_ context: NSManagedObjectContext) {
         let r = NSFetchRequest<NSFetchRequestResult>(entityName: "MessageTemplate")
         let del = NSBatchDeleteRequest(fetchRequest: r)
-        try? context.execute(del)
-        try? context.save()
+        do {
+            try context.execute(del)
+            save(context)
+        } catch {
+            print("Core Data: error borrando MessageTemplate (batch delete): \(error)")
+        }
     }
 
     static func incrementUseCount(_ context: NSManagedObjectContext, template: NSManagedObject) {
@@ -70,6 +83,6 @@ enum MessageTemplateRepository {
         } else {
             template.setValue(1, forKey: "useCount")
         }
-        try? context.save()
+        save(context)
     }
 }

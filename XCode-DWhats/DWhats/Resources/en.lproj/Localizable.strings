@@ -1,6 +1,8 @@
 /* DWhats! - English */
 
 "app_name" = "DWhats!";
+"splash_tagline" = "Direct WhatsApp chat";
+"app_version" = "v1.0.0";
 "enter_number" = "Enter number";
 "enter_number_hint" = "Number only (without country code)";
 "open_chat" = "Open chat";
@@ -18,9 +20,12 @@
 "settings" = "Settings";
 "about" = "About";
 "subscription_title" = "Premium Subscription";
+"loading" = "Loading…";
 
 "pinned_numbers" = "Pinned numbers";
 "recent_numbers" = "Recent numbers";
+"no_pinned_numbers" = "No pinned numbers";
+"no_recent_numbers" = "No recent numbers";
 "no_templates" = "No saved templates";
 "message_templates" = "Message templates";
 "add_template" = "Add template";
@@ -29,6 +34,8 @@
 "template_message" = "Message";
 "template_message_hint" = "Message text";
 "save" = "Save";
+"template_optional" = "Message template (optional)";
+"no_template" = "None";
 
 "general_settings" = "General settings";
 "theme_settings" = "Theme";
@@ -52,7 +59,13 @@
 "central_america" = "Central America";
 
 "scanner_title" = "Scan number";
-"scanner_instructions" = "Place the phone number within the frame to scan it.";
+"scanner_instructions" = "Take a photo or choose one from the gallery to extract phone numbers.";
+"scan_from_camera" = "Take photo";
+"scan_from_gallery" = "Choose from gallery";
+"ocr_limit_reached" = "Your 7-day free trial has ended. Subscribe to Premium for unlimited scans.";
+"go_to_premium" = "Go to Premium";
+"no_numbers_found" = "No phone numbers found in this image.";
+"extracted_numbers" = "Extracted numbers";
 
 "premium_benefits" = "Unlimited OCR, full history, advanced templates and no ads.";
 "premium_description" = "Unlock all advanced features.";
@@ -60,3 +73,14 @@
 "subscribe_monthly" = "Subscribe Monthly";
 "subscribe_yearly" = "Subscribe Yearly";
 "restore_purchases" = "Restore Purchases";
+"subscription_products_unavailable" = "Products not available. Check your connection or try again later.";
+"subscription_purchase_failed" = "Purchase could not be completed.";
+"subscription_restore_failed" = "No previous purchases to restore.";
+"subscription_active" = "You have an active subscription.";
+
+"tips_title" = "Tips";
+"tip_country_number" = "Select your country and enter only the number";
+"tip_country_code" = "Country code is added automatically";
+"tip_no_contact" = "No need to save the contact";
+"tip_templates" = "Use templates for frequent messages";
+"tip_history" = "Check recent numbers history";

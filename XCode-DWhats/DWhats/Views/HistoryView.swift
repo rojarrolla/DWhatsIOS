@@ -23,7 +23,7 @@ struct HistoryView: View {
         List {
             Section(header: Text("pinned_numbers")) {
                 if pinned.isEmpty {
-                    Text("no_templates").foregroundColor(.secondary)
+                    Text("no_pinned_numbers").foregroundColor(.secondary)
                 } else {
                     ForEach(pinned, id: \.objectID) { obj in
                         historyRow(obj)
@@ -32,7 +32,7 @@ struct HistoryView: View {
             }
             Section(header: Text("recent_numbers")) {
                 if recent.isEmpty {
-                    Text("no_templates").foregroundColor(.secondary)
+                    Text("no_recent_numbers").foregroundColor(.secondary)
                 } else {
                     ForEach(recent, id: \.objectID) { obj in
                         historyRow(obj)

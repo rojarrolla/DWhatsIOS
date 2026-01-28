@@ -1,6 +1,8 @@
 /* DWhats! - Español */
 
 "app_name" = "DWhats!";
+"splash_tagline" = "Chat directo de WhatsApp";
+"app_version" = "v1.0.0";
 "enter_number" = "Ingresa el número";
 "enter_number_hint" = "Solo el número (sin código de país)";
 "open_chat" = "Abrir chat";
@@ -18,9 +20,12 @@
 "settings" = "Configuración";
 "about" = "Acerca de";
 "subscription_title" = "Suscripción Premium";
+"loading" = "Cargando…";
 
 "pinned_numbers" = "Números fijados";
 "recent_numbers" = "Números recientes";
+"no_pinned_numbers" = "No hay números fijados";
+"no_recent_numbers" = "No hay números recientes";
 "no_templates" = "No hay plantillas guardadas";
 "message_templates" = "Plantillas de mensaje";
 "add_template" = "Agregar plantilla";
@@ -29,6 +34,8 @@
 "template_message" = "Mensaje";
 "template_message_hint" = "Texto del mensaje";
 "save" = "Guardar";
+"template_optional" = "Plantilla de mensaje (opcional)";
+"no_template" = "Ninguna";
 
 "general_settings" = "Configuración general";
 "theme_settings" = "Tema";
@@ -52,7 +59,13 @@
 "central_america" = "América Central";
 
 "scanner_title" = "Escanear número";
-"scanner_instructions" = "Coloca el número de teléfono dentro del recuadro para escanearlo.";
+"scanner_instructions" = "Toma una foto o elige una de la galería para extraer números de teléfono.";
+"scan_from_camera" = "Tomar foto";
+"scan_from_gallery" = "Elegir de la galería";
+"ocr_limit_reached" = "Tu prueba gratuita de 7 días ha terminado. Suscríbete a Premium para escaneos ilimitados.";
+"go_to_premium" = "Ir a Premium";
+"no_numbers_found" = "No se encontraron números de teléfono en esta imagen.";
+"extracted_numbers" = "Números extraídos";
 
 "premium_benefits" = "OCR ilimitado, historial completo, plantillas avanzadas y sin anuncios.";
 "premium_description" = "Desbloquea todas las funciones avanzadas.";
@@ -60,3 +73,14 @@
 "subscribe_monthly" = "Suscribirse Mensual";
 "subscribe_yearly" = "Suscribirse Anual";
 "restore_purchases" = "Restaurar Compras";
+"subscription_products_unavailable" = "Productos no disponibles. Revisa tu conexión o intenta más tarde.";
+"subscription_purchase_failed" = "No se pudo completar la compra.";
+"subscription_restore_failed" = "No hay compras anteriores que restaurar.";
+"subscription_active" = "Tienes una suscripción activa.";
+
+"tips_title" = "Consejos";
+"tip_country_number" = "Selecciona tu país e ingresa solo el número";
+"tip_country_code" = "El código de país se agrega automáticamente";
+"tip_no_contact" = "No necesitas guardar el contacto";
+"tip_templates" = "Usa plantillas para mensajes frecuentes";
+"tip_history" = "Revisa el historial de números recientes";

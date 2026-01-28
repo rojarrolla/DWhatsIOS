@@ -7,7 +7,6 @@
     <key>LSApplicationQueriesSchemes</key>
     <array>
         <string>whatsapp</string>
-        <string>https</string>
     </array>
     <key>NSCameraUsageDescription</key>
     <string>DWhats! needs camera access to scan phone numbers.</string>

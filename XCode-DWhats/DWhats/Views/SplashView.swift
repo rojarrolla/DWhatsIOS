@@ -2,6 +2,8 @@
 //  SplashView.swift
 //  DWhats
 //
+//  Splash estilo Android: fondo verde, logo D! Whats, texto blanco.
+//
 
 import SwiftUI
 
@@ -13,27 +15,46 @@ struct SplashView: View {
             if isActive {
                 ContentView()
             } else {
-                VStack(spacing: 16) {
-                    Text("DWhats!")
-                        .font(.largeTitle)
-                        .fontWeight(.bold)
-                    Text("Chat directo de WhatsApp")
-                        .font(.subheadline)
-                        .foregroundColor(.secondary)
-                    Text("v1.0.0")
-                        .font(.caption)
-                        .foregroundColor(.secondary)
-                        .padding(.top, 8)
+                ZStack {
+                    Color("BrandGreen")
+                        .ignoresSafeArea()
+                    VStack(spacing: 20) {
+                        logoView
+                        Text("splash_tagline")
+                            .font(.title3)
+                            .fontWeight(.medium)
+                            .foregroundColor(.white)
+                        Text("app_version")
+                            .font(.subheadline)
+                            .foregroundColor(.white.opacity(0.9))
+                            .padding(.top, 4)
+                    }
                 }
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .background(Color(.systemBackground))
             }
         }
         .onAppear {
+            SubscriptionService.refreshPremiumStatus()
             DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
                 withAnimation { isActive = true }
             }
         }
+    }
+
+    private var logoView: some View {
+        VStack(spacing: 2) {
+            Text("D!")
+                .font(.system(size: 44, weight: .bold))
+                .foregroundColor(.white)
+            Text("Whats")
+                .font(.system(size: 28, weight: .semibold))
+                .foregroundColor(.white)
+        }
+        .padding(.horizontal, 32)
+        .padding(.vertical, 24)
+        .background(
+            RoundedRectangle(cornerRadius: 20)
+                .fill(Color.white.opacity(0.15))
+        )
     }
 }
 
