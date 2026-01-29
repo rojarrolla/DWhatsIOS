@@ -83,4 +83,4 @@
 "tip_country_code" = "El código de país se agrega automáticamente";
 "tip_no_contact" = "No necesitas guardar el contacto";
 "tip_templates" = "Usa plantillas para mensajes frecuentes";
-"tip_history" = "Revisa el historial de números recientes";
+"tip_history" = "Para usar números de llamadas recientes, toma una captura de pantalla de la llamada o de la lista de llamadas y luego usa Escanear número → Elegir de la galería.";

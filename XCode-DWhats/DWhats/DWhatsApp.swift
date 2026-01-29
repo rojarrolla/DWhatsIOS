@@ -13,14 +13,28 @@ import UIKit
 struct DWhatsApp: App {
     let persistenceController = PersistenceController.shared
     @AppStorage("selected_language") private var language = "en"
+    @AppStorage("theme") private var theme = "system"
 
     init() {
         let green = UIColor(named: "BrandGreen") ?? UIColor(red: 0.145, green: 0.827, blue: 0.4, alpha: 1)
+        let titleFont = UIFont.systemFont(ofSize: 22, weight: .bold)
+
+        let appearance = UINavigationBarAppearance()
+        appearance.configureWithOpaqueBackground()
+        appearance.backgroundColor = green
+        appearance.titleTextAttributes = [
+            .foregroundColor: UIColor.black,
+            .font: titleFont
+        ]
+        appearance.largeTitleTextAttributes = [
+            .foregroundColor: UIColor.black,
+            .font: UIFont.systemFont(ofSize: 28, weight: .bold)
+        ]
+
         let nav = UINavigationBar.appearance()
-        nav.barTintColor = green
-        nav.isTranslucent = false
-        nav.titleTextAttributes = [.foregroundColor: UIColor.white]
-        nav.largeTitleTextAttributes = [.foregroundColor: UIColor.white]
+        nav.standardAppearance = appearance
+        nav.scrollEdgeAppearance = appearance
+        nav.compactAppearance = appearance
         nav.tintColor = .white
     }
 
@@ -29,6 +43,15 @@ struct DWhatsApp: App {
             SplashView()
                 .environment(\.managedObjectContext, persistenceController.container.viewContext)
                 .environment(\.locale, Locale(identifier: language))
+                .preferredColorScheme(preferredScheme)
+        }
+    }
+
+    private var preferredScheme: ColorScheme? {
+        switch theme {
+        case "light": return .light
+        case "dark": return .dark
+        default: return nil
         }
     }
 }

@@ -17,6 +17,7 @@ struct ContentView: View {
     @State private var showTemplatePicker = false
     @State private var alertMessage: String?
     @State private var showAlert = false
+    @FocusState private var isNumberFieldFocused: Bool
     @Environment(\.managedObjectContext) private var viewContext
 
     var body: some View {
@@ -70,6 +71,8 @@ struct ContentView: View {
                             .foregroundColor(Color("BrandGreen"))
                         TextField("enter_number_hint", text: $numberText)
                             .keyboardType(.phonePad)
+                            .foregroundColor(.primary)
+                            .focused($isNumberFieldFocused)
                     }
                     .listRowBackground(Color("CardGreen"))
                 }
@@ -109,18 +112,26 @@ struct ContentView: View {
             }
             .background(Color(.systemGroupedBackground))
             .navigationTitle("app_name")
+            .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .navigationBarLeading) {
+                ToolbarItemGroup(placement: .navigationBarTrailing) {
                     Menu {
                         NavigationLink(destination: HistoryView()) { Text("history") }
                         NavigationLink(destination: TemplatesView()) { Text("templates") }
                         NavigationLink(destination: ScannerView()) { Text("scanner_title") }
                         NavigationLink(destination: SubscriptionView()) { Text("subscription_title") }
-                    } label: { Image(systemName: "line.3.horizontal") }
-                }
-                ToolbarItem(placement: .navigationBarTrailing) {
+                    } label: {
+                        Image(systemName: "line.3.horizontal")
+                    }
                     NavigationLink(destination: SettingsView()) {
                         Image(systemName: "gearshape")
+                    }
+                }
+                ToolbarItemGroup(placement: .keyboard) {
+                    Spacer()
+                    Button(action: { isNumberFieldFocused = false }) {
+                        Image(systemName: "chevron.down")
+                            .foregroundColor(Color("BrandGreen"))
                     }
                 }
             }
