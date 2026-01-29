@@ -10,7 +10,9 @@ struct TemplatesView: View {
     @Environment(\.managedObjectContext) private var viewContext
     @FetchRequest(fetchRequest: MessageTemplateRepository.fetchRequestAll())
     private var items: FetchedResults<NSManagedObject>
-    @State private var showAddSheet = false
+    @State private var showCreateSheet = false
+    @State private var templateToEdit: NSManagedObject?
+    @State private var templateToDelete: NSManagedObject?
 
     var body: some View {
         List {
@@ -20,21 +22,59 @@ struct TemplatesView: View {
             } else {
                 ForEach(items, id: \.objectID) { obj in
                     templateRow(obj)
+                        .contentShape(Rectangle())
+                        .onTapGesture { templateToEdit = obj }
+                        .contextMenu {
+                            Button("edit_template") { templateToEdit = obj }
+                            Button("delete_template", role: .destructive) { templateToDelete = obj }
+                        }
                 }
+                .onDelete(perform: deleteAtOffsets)
             }
         }
         .navigationTitle("message_templates")
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
-                Button("add_template") { showAddSheet = true }
+                Button("add_template") { showCreateSheet = true }
             }
         }
-        .sheet(isPresented: $showAddSheet) {
-            AddTemplateSheet { name, message in
-                _ = MessageTemplateRepository.create(viewContext, name: name, message: message)
-                showAddSheet = false
+        .sheet(isPresented: $showCreateSheet) {
+            TemplateCreateView()
+                .environment(\.managedObjectContext, viewContext)
+        }
+        .sheet(item: templateToEditBinding) { wrapper in
+            TemplateEditView(template: wrapper.object, onDeleted: { templateToEdit = nil })
+                .environment(\.managedObjectContext, viewContext)
+        }
+        .sheet(item: templateToDeleteBinding) { wrapper in
+            NavigationView {
+                TemplateDeleteView(
+                    template: wrapper.object,
+                    onDeleted: { templateToDelete = nil },
+                    onCancel: { templateToDelete = nil }
+                )
+                .environment(\.managedObjectContext, viewContext)
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button("cancel") { templateToDelete = nil }
+                    }
+                }
             }
         }
+    }
+
+    private var templateToEditBinding: Binding<TemplateWrapper?> {
+        Binding(
+            get: { templateToEdit.map { TemplateWrapper(object: $0) } },
+            set: { templateToEdit = $0?.object }
+        )
+    }
+
+    private var templateToDeleteBinding: Binding<TemplateWrapper?> {
+        Binding(
+            get: { templateToDelete.map { TemplateWrapper(object: $0) } },
+            set: { templateToDelete = $0?.object }
+        )
     }
 
     private func templateRow(_ obj: NSManagedObject) -> some View {
@@ -51,40 +91,21 @@ struct TemplatesView: View {
         }
         .padding(.vertical, 4)
     }
+
+    private func deleteAtOffsets(_ offsets: IndexSet) {
+        for index in offsets {
+            let obj = items[index]
+            MessageTemplateRepository.delete(viewContext, template: obj)
+        }
+    }
 }
 
-// MARK: - Añadir plantilla (mínimo para Fase 2; editar/borrar en Fase 3)
-
-struct AddTemplateSheet: View {
-    @Environment(\.dismiss) private var dismiss
-    @State private var name = ""
-    @State private var message = ""
-    let onSave: (String, String) -> Void
-
-    var body: some View {
-        NavigationView {
-            Form {
-                Section(header: Text("template_name")) {
-                    TextField("template_name_hint", text: $name)
-                }
-                Section(header: Text("template_message")) {
-                    TextField("template_message_hint", text: $message)
-                        .lineLimit(3)
-                }
-            }
-            .navigationTitle("add_template")
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("cancel") { dismiss() }
-                }
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("save") {
-                        onSave(name, message)
-                    }
-                    .disabled(name.trimmingCharacters(in: .whitespaces).isEmpty || message.trimmingCharacters(in: .whitespaces).isEmpty)
-                }
-            }
-        }
+private struct TemplateWrapper: Identifiable {
+    let id: NSManagedObjectID
+    let object: NSManagedObject
+    init(object: NSManagedObject) {
+        self.id = object.objectID
+        self.object = object
     }
 }
 

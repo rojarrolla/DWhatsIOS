@@ -28,12 +28,16 @@
 "no_recent_numbers" = "No recent numbers";
 "no_templates" = "No saved templates";
 "message_templates" = "Message templates";
-"add_template" = "Add template";
 "template_name" = "Name";
 "template_name_hint" = "e.g. Greeting";
 "template_message" = "Message";
 "template_message_hint" = "Message text";
 "save" = "Save";
+"save_template" = "Save template";
+"add_template" = "Add template";
+"edit_template" = "Edit template";
+"delete_template" = "Delete template";
+"delete_template_confirm" = "Delete this template? This cannot be undone.";
 "template_optional" = "Message template (optional)";
 "no_template" = "None";
 
@@ -48,6 +52,8 @@
 "about_section" = "About";
 "about_title" = "About DWhats!";
 "about_description" = "App to start WhatsApp chats without saving contacts";
+"about_contact" = "Contact";
+"about_contact_email" = "Send us a message";
 "about_developer" = "Developed by Rodrigo Javier Rodríguez Llamas - Coba Networks - Copyright 2025";
 "clear_all_data" = "Clear all data";
 "privacy_settings" = "Privacy";

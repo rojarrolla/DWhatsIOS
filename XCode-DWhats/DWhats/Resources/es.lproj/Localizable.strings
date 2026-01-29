@@ -28,12 +28,16 @@
 "no_recent_numbers" = "No hay números recientes";
 "no_templates" = "No hay plantillas guardadas";
 "message_templates" = "Plantillas de mensaje";
-"add_template" = "Agregar plantilla";
 "template_name" = "Nombre";
 "template_name_hint" = "Ej. Saludo";
 "template_message" = "Mensaje";
 "template_message_hint" = "Texto del mensaje";
 "save" = "Guardar";
+"save_template" = "Guardar plantilla";
+"add_template" = "Agregar plantilla";
+"edit_template" = "Editar plantilla";
+"delete_template" = "Eliminar plantilla";
+"delete_template_confirm" = "¿Eliminar esta plantilla? No se puede deshacer.";
 "template_optional" = "Plantilla de mensaje (opcional)";
 "no_template" = "Ninguna";
 
@@ -48,6 +52,8 @@
 "about_section" = "Acerca de";
 "about_title" = "Acerca de DWhats!";
 "about_description" = "Aplicación para iniciar chats de WhatsApp sin guardar contactos";
+"about_contact" = "Contacto";
+"about_contact_email" = "Envíanos un mensaje";
 "about_developer" = "Desarrollado por Rodrigo Javier Rodríguez Llamas - Coba Networks - Copyright 2025";
 "clear_all_data" = "Limpiar todos los datos";
 "privacy_settings" = "Privacidad";

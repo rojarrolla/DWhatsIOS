@@ -30,6 +30,10 @@
 		B10100000000000000000015 /* PhoneNumberRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = F20100000000000000000017 /* PhoneNumberRepository.swift */; };
 		B10100000000000000000016 /* MessageTemplateRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = F20100000000000000000018 /* MessageTemplateRepository.swift */; };
 		B10100000000000000000019 /* OcrUsageManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F20100000000000000000019 /* OcrUsageManager.swift */; };
+		B1010000000000000000001A /* TemplateFormView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2010000000000000000001A /* TemplateFormView.swift */; };
+		B1010000000000000000001B /* TemplateCreateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2010000000000000000001B /* TemplateCreateView.swift */; };
+		B1010000000000000000001C /* TemplateEditView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2010000000000000000001C /* TemplateEditView.swift */; };
+		B1010000000000000000001D /* TemplateDeleteView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2010000000000000000001D /* TemplateDeleteView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -56,6 +60,10 @@
 		F20100000000000000000017 /* PhoneNumberRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneNumberRepository.swift; sourceTree = "<group>"; };
 		F20100000000000000000018 /* MessageTemplateRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageTemplateRepository.swift; sourceTree = "<group>"; };
 		F20100000000000000000019 /* OcrUsageManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OcrUsageManager.swift; sourceTree = "<group>"; };
+		F2010000000000000000001A /* TemplateFormView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemplateFormView.swift; sourceTree = "<group>"; };
+		F2010000000000000000001B /* TemplateCreateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemplateCreateView.swift; sourceTree = "<group>"; };
+		F2010000000000000000001C /* TemplateEditView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemplateEditView.swift; sourceTree = "<group>"; };
+		F2010000000000000000001D /* TemplateDeleteView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemplateDeleteView.swift; sourceTree = "<group>"; };
 		F20100000000000000000099 /* DWhats.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DWhats.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -138,6 +146,10 @@
 				F2010000000000000000000A /* SplashView.swift */,
 				F2010000000000000000000B /* HistoryView.swift */,
 				F2010000000000000000000C /* TemplatesView.swift */,
+				F2010000000000000000001A /* TemplateFormView.swift */,
+				F2010000000000000000001B /* TemplateCreateView.swift */,
+				F2010000000000000000001C /* TemplateEditView.swift */,
+				F2010000000000000000001D /* TemplateDeleteView.swift */,
 				F2010000000000000000000D /* SettingsView.swift */,
 				F2010000000000000000000E /* AboutView.swift */,
 				F2010000000000000000000F /* SubscriptionView.swift */,
@@ -266,6 +278,10 @@
 				B1010000000000000000000F /* SubscriptionView.swift in Sources */,
 				B10100000000000000000010 /* ScannerView.swift in Sources */,
 				B10100000000000000000019 /* OcrUsageManager.swift in Sources */,
+				B1010000000000000000001A /* TemplateFormView.swift in Sources */,
+				B1010000000000000000001B /* TemplateCreateView.swift in Sources */,
+				B1010000000000000000001C /* TemplateEditView.swift in Sources */,
+				B1010000000000000000001D /* TemplateDeleteView.swift in Sources */,
 				B10100000000000000000012 /* DWhatsModel.xcdatamodeld in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

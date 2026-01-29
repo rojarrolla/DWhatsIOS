@@ -18,11 +18,16 @@ struct ContentView: View {
     @State private var alertMessage: String?
     @State private var showAlert = false
     @FocusState private var isNumberFieldFocused: Bool
+    @State private var showHistory = false
+    @State private var showTemplates = false
+    @State private var showScannerFromMenu = false
+    @State private var showSubscription = false
     @Environment(\.managedObjectContext) private var viewContext
 
     var body: some View {
         NavigationView {
-            Form {
+            ZStack {
+                Form {
                 Section(header: Text("template_optional")) {
                     Button(action: { showTemplatePicker = true }) {
                         HStack {
@@ -111,15 +116,26 @@ struct ContentView: View {
                 }
             }
             .background(Color(.systemGroupedBackground))
+
+                // Navegación programática: Menu no activa NavigationLink, así que usamos isActive
+                Group {
+                    NavigationLink(destination: HistoryView(), isActive: $showHistory) { EmptyView() }
+                    NavigationLink(destination: TemplatesView(), isActive: $showTemplates) { EmptyView() }
+                    NavigationLink(destination: ScannerView(), isActive: $showScannerFromMenu) { EmptyView() }
+                    NavigationLink(destination: SubscriptionView(), isActive: $showSubscription) { EmptyView() }
+                }
+                .frame(width: 0, height: 0)
+                .hidden()
+            }
             .navigationTitle("app_name")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItemGroup(placement: .navigationBarTrailing) {
                     Menu {
-                        NavigationLink(destination: HistoryView()) { Text("history") }
-                        NavigationLink(destination: TemplatesView()) { Text("templates") }
-                        NavigationLink(destination: ScannerView()) { Text("scanner_title") }
-                        NavigationLink(destination: SubscriptionView()) { Text("subscription_title") }
+                        Button(action: { showHistory = true }) { Text("history") }
+                        Button(action: { showTemplates = true }) { Text("templates") }
+                        Button(action: { showScannerFromMenu = true }) { Text("scanner_title") }
+                        Button(action: { showSubscription = true }) { Text("subscription_title") }
                     } label: {
                         Image(systemName: "line.3.horizontal")
                     }

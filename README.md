@@ -11,18 +11,26 @@ Este directorio alberga el desarrollo de **DWhats!** para iOS (Swift, SwiftUI). 
 
 El desarrollo y la compilación deben realizarse únicamente con **Xcode 14.2** en **macOS Monterey**. No se usarán APIs ni SDK de iOS 17+ ni de Xcode 15+.
 
-## Estructura prevista
+## Estructura del proyecto
 
-| Elemento        | Descripción                                    |
-|-----------------|------------------------------------------------|
-| `README.md`     | Este archivo                                   |
-| `PLAN.md`       | Plan de desarrollo detallado                    |
-| `DWhats-iOS/`   | (futuro) Proyecto Xcode, fuentes Swift, Assets |
+| Elemento           | Descripción                                      |
+|--------------------|--------------------------------------------------|
+| `README.md`        | Este archivo                                     |
+| `PLAN.md`          | Plan de desarrollo detallado                      |
+| `CHANGELOG.md`     | Historial de cambios por versión                  |
+| `XCode-DWhats/`    | Proyecto Xcode, fuentes Swift, Assets             |
 
 ## Cómo empezar
 
 1. Seguir las fases descritas en [PLAN.md](PLAN.md).
-2. Cuando exista el proyecto, abrir `DWhats-iOS/DWhats.xcodeproj` en Xcode.
+2. Abrir `XCode-DWhats/DWhats.xcodeproj` en Xcode 14.2.
+
+## Funcionalidades actuales
+
+- Pantalla principal: número, país, plantilla opcional, abrir chat WhatsApp.
+- **Plantillas:** crear, editar, eliminar y guardar (menú hamburguesa → Plantillas).
+- Historial de números, escáner OCR, suscripción Premium, ajustes (tema, idioma).
+- Acerca de: descripción, contacto (correo con enlace mailto) y desarrollador.
 
 ## Icono de la app
 
