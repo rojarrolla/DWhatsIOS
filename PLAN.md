@@ -38,6 +38,7 @@ Plan para implementar DWhats! en Swift/SwiftUI, a partir de la app Android en la
 ## 3. Fases de desarrollo
 
 ### Fase 1 – Proyecto base y pantalla principal
+**Estado (código):** hecha.
 
 - Crear proyecto Xcode en **Xcode 14.2** (SwiftUI, deployment target **iOS 15**).
 - Pantalla principal: campo de número, selector de país (lista reutilizando lógica de `../app/.../CountryCodeUtils.kt`), botón “Abrir chat”.
@@ -46,12 +47,14 @@ Plan para implementar DWhats! en Swift/SwiftUI, a partir de la app Android en la
 - Splash simple con logo y versión.
 
 ### Fase 2 – Persistencia (historial y plantillas)
+**Estado (código):** hecha.
 
 - Modelo de datos: `PhoneNumber` (número, código país, fecha, fijado), `MessageTemplate` (nombre, mensaje). Equivalente a `AppDatabase.kt` y modelos en `data/model/`.
 - Usar **Core Data**. Modelo `.xcdatamodeld` con entidades `PhoneNumber` y `MessageTemplate`. (SwiftData no está disponible en Xcode 14.2 / iOS 15–16.)
 - Repositorios/capa de datos para historial y plantillas.
 
 ### Fase 3 – Pantallas secundarias
+**Estado (código):** parcial — plantillas/i18n OK; historial sin borrar/fijar en UI; ajustes sin país por defecto ni borrar datos.
 
 - **Historial:** lista de números recientes y fijados, borrar, fijar/desfijar (equivalente a `HistoryActivity`).
 - **Plantillas:** CRUD de plantillas, selector en pantalla principal (equivalente a `TemplatesActivity`).
@@ -59,6 +62,7 @@ Plan para implementar DWhats! en Swift/SwiftUI, a partir de la app Android en la
 - **Idioma:** `Localizable.strings` (es, en) a partir de `../app/src/main/res/values/strings.xml` y `values-en/`.
 
 ### Fase 4 – OCR (escáner de números)
+**Estado (código):** parcial — Vision/galería/permisos OK; cámara vía `UIImagePickerController` (no `AVCaptureSession`); límite = trial 7 días (no 5/mes).
 
 - Cámara: **AVFoundation** (`AVCaptureSession`, `AVCapturePhotoOutput`). Sustituye `ScannerActivity.kt` (CameraX).
 - Galería: **PHPickerViewController** (o `UIImagePickerController`).
@@ -67,12 +71,14 @@ Plan para implementar DWhats! en Swift/SwiftUI, a partir de la app Android en la
 - Límite de uso (5 gratis/mes) y diálogo de upgrade: equivalente a `OcrUsageManager`, `UpgradeDialogFragment`.
 
 ### Fase 5 – Suscripciones (StoreKit 2)
+**Estado (código):** hecha en código (`SubscriptionService` + `SubscriptionView`); productos ASC / Sandbox no verificables desde el repo.
 
 - Productos en App Store Connect: `dwhats_premium_monthly`, `dwhats_premium_yearly` (o IDs alineados con el backend si aplica).
 - Implementar capa de compras con **StoreKit 2** (`Product`, `Transaction`, `Subscription`). Sustituye `BillingManager`, `SubscriptionChecker`, `OfferManager`.
 - `PremiumManager` en Swift: leer estado de suscripción desde StoreKit y desbloquear OCR ilimitado, historial completo, sin anuncios.
 
 ### Fase 6 – Pulido y cierre
+**Estado (código):** parcial — Call Log/cuentas ausentes; assets mínimos; portapapeles solo helper sin UI; pruebas dispositivo/Sandbox pendientes.
 
 - Assets: iconos y gráficos desde `../app/src/main/res/drawable/` y `mipmap/` a `Assets.xcassets`.
 - Eliminar/ocultar en iOS: “Copiar desde llamadas recientes” (Call Log) y selector de cuentas (AccountManager).
@@ -109,9 +115,13 @@ IOS/
 
 ## 5. Checklist de tareas
 
-- [ ] **Fase 1:** Proyecto Xcode, pantalla principal, WhatsAppHelper, splash
-- [ ] **Fase 2:** Modelos, persistencia Core Data, repositorios
+- [x] **Fase 1:** Proyecto Xcode, pantalla principal, WhatsAppHelper, splash
+- [x] **Fase 2:** Modelos, persistencia Core Data, repositorios
 - [ ] **Fase 3:** Historial, plantillas, ajustes, idiomas
+  - Parcial: plantillas CRUD + selector e i18n (es/en) listos. Historial lista fijados/recientes pero sin UI de borrar ni fijar/desfijar (sí hay API en `PhoneNumberRepository`). Ajustes: tema/idioma/Acerca de OK; país por defecto no se usa en la pantalla principal; “borrar datos” es stub vacío.
 - [ ] **Fase 4:** Cámara, galería, Vision OCR, límites y upgrade
-- [ ] **Fase 5:** StoreKit 2, productos, PremiumManager
+  - Parcial: galería `PHPicker`, Vision OCR y permisos OK; upgrade sheet existe. Cámara usa `UIImagePickerController` (no `AVCaptureSession`). Límite implementado como trial 7 días, no 5 usos/mes.
+- [x] **Fase 5:** StoreKit 2, productos, PremiumManager
+  - Nota: capa en `SubscriptionService` (IDs monthly/yearly, purchase/restore, caché premium). Alta de productos en App Store Connect y prueba Sandbox quedan fuera del código / Fase 6.
 - [ ] **Fase 6:** Assets, eliminación de Call Log/cuentas, portapapeles, pruebas
+  - Parcial: Call Log y cuentas no están en iOS (OK). Assets: AppIcon + colores; splash es texto, sin port completo de drawables. `copyLinkToClipboard` existe pero no hay UI de pegar/copiar. Pruebas en dispositivo y Sandbox pendientes.
