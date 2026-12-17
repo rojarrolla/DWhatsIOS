@@ -91,7 +91,7 @@ struct ContentView: View {
                             Spacer()
                         }
                         .padding(.vertical, 12)
-                        .foregroundColor(.white)
+                        .foregroundColor(.black)
                     }
                     .listRowBackground(numberText.trimmingCharacters(in: .whitespaces).isEmpty ? Color.gray.opacity(0.3) : Color("BrandGreen"))
                     .disabled(numberText.trimmingCharacters(in: .whitespaces).isEmpty)

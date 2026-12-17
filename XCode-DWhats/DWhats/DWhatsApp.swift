@@ -16,12 +16,13 @@ struct DWhatsApp: App {
     @AppStorage("theme") private var theme = "system"
 
     init() {
-        let green = UIColor(named: "BrandGreen") ?? UIColor(red: 0.145, green: 0.827, blue: 0.4, alpha: 1)
+        // BrandGreen = amarillo Mercado Libre #FFE600
+        let brand = UIColor(named: "BrandGreen") ?? UIColor(red: 1.0, green: 0.902, blue: 0.0, alpha: 1)
         let titleFont = UIFont.systemFont(ofSize: 22, weight: .bold)
 
         let appearance = UINavigationBarAppearance()
         appearance.configureWithOpaqueBackground()
-        appearance.backgroundColor = green
+        appearance.backgroundColor = brand
         appearance.titleTextAttributes = [
             .foregroundColor: UIColor.black,
             .font: titleFont
@@ -35,7 +36,7 @@ struct DWhatsApp: App {
         nav.standardAppearance = appearance
         nav.scrollEdgeAppearance = appearance
         nav.compactAppearance = appearance
-        nav.tintColor = .white
+        nav.tintColor = .black
     }
 
     var body: some Scene {
