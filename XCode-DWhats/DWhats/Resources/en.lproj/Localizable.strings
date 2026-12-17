@@ -68,12 +68,17 @@
 "scanner_instructions" = "Take a photo or choose one from the gallery to extract phone numbers.";
 "scan_from_camera" = "Take photo";
 "scan_from_gallery" = "Choose from gallery";
-"ocr_limit_reached" = "Your 7-day free trial has ended. Subscribe to Premium for unlimited scans.";
+"ocr_limit_reached" = "You've reached this month's free usage limit. Subscribe to Premium for unlimited OCR, paste, and open chat.";
+"usage_limit_reached" = "You've reached the limit of 5 free uses this month (OCR scan, paste number, or open chat). Subscribe to Premium for unlimited use.";
+"trial_days_remaining" = "Trial days remaining: %d";
+"paste_from_clipboard" = "Paste from clipboard";
+"clipboard_empty" = "Clipboard is empty";
+"clipboard_no_number" = "No phone number found on the clipboard";
 "go_to_premium" = "Go to Premium";
 "no_numbers_found" = "No phone numbers found in this image.";
 "extracted_numbers" = "Extracted numbers";
 
-"premium_benefits" = "Unlimited OCR, full history, advanced templates and no ads.";
+"premium_benefits" = "Unlimited use (OCR, paste, and open chat), full history, advanced templates, and no ads. Includes a 15-day free trial.";
 "premium_description" = "Unlock all advanced features.";
 "choose_subscription_plan" = "Choose your plan";
 "subscribe_monthly" = "Subscribe Monthly";

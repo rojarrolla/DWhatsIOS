@@ -68,12 +68,17 @@
 "scanner_instructions" = "Toma una foto o elige una de la galería para extraer números de teléfono.";
 "scan_from_camera" = "Tomar foto";
 "scan_from_gallery" = "Elegir de la galería";
-"ocr_limit_reached" = "Tu prueba gratuita de 7 días ha terminado. Suscríbete a Premium para escaneos ilimitados.";
+"ocr_limit_reached" = "Has alcanzado el límite de usos gratis este mes. Suscríbete a Premium para OCR, pegar y abrir chat ilimitados.";
+"usage_limit_reached" = "Has alcanzado el límite de 5 usos gratis este mes (escaneo OCR, pegar número o abrir chat). Suscríbete a Premium para usos ilimitados.";
+"trial_days_remaining" = "Días restantes de prueba: %d";
+"paste_from_clipboard" = "Pegar del portapapeles";
+"clipboard_empty" = "El portapapeles está vacío";
+"clipboard_no_number" = "No se encontró un número en el portapapeles";
 "go_to_premium" = "Ir a Premium";
 "no_numbers_found" = "No se encontraron números de teléfono en esta imagen.";
 "extracted_numbers" = "Números extraídos";
 
-"premium_benefits" = "OCR ilimitado, historial completo, plantillas avanzadas y sin anuncios.";
+"premium_benefits" = "Usos ilimitados (OCR, pegar y abrir chat), historial completo, plantillas avanzadas y sin anuncios. Incluye 15 días de prueba gratis.";
 "premium_description" = "Desbloquea todas las funciones avanzadas.";
 "choose_subscription_plan" = "Elige tu plan";
 "subscribe_monthly" = "Suscribirse Mensual";
