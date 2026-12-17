@@ -2,7 +2,7 @@
 //  SplashView.swift
 //  DWhats
 //
-//  Splash estilo Android: fondo verde, logo D! Whats, texto blanco.
+//  Splash: fondo amarillo ML (#FFE600 / BrandGreen), logo D! Whats en negro.
 //
 
 import SwiftUI
@@ -23,10 +23,10 @@ struct SplashView: View {
                         Text("splash_tagline")
                             .font(.title3)
                             .fontWeight(.medium)
-                            .foregroundColor(.white)
+                            .foregroundColor(.black)
                         Text("app_version")
                             .font(.subheadline)
-                            .foregroundColor(.white.opacity(0.9))
+                            .foregroundColor(.black.opacity(0.75))
                             .padding(.top, 4)
                     }
                 }
@@ -44,16 +44,16 @@ struct SplashView: View {
         VStack(spacing: 2) {
             Text("D!")
                 .font(.system(size: 44, weight: .bold))
-                .foregroundColor(.white)
+                .foregroundColor(.black)
             Text("Whats")
                 .font(.system(size: 28, weight: .semibold))
-                .foregroundColor(.white)
+                .foregroundColor(.black)
         }
         .padding(.horizontal, 32)
         .padding(.vertical, 24)
         .background(
             RoundedRectangle(cornerRadius: 20)
-                .fill(Color.white.opacity(0.15))
+                .fill(Color.black.opacity(0.08))
         )
     }
 }
