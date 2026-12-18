@@ -2,7 +2,7 @@
 //  ScannerView.swift
 //  DWhats
 //
-//  OCR: cámara + galería, Vision, límite 5/mes (Fase 4).
+//  OCR: cámara + galería, Vision, cupo freemium unificado (Fase 4).
 //
 
 import SwiftUI
@@ -21,11 +21,11 @@ struct ScannerView: View {
     var body: some View {
         List {
             Section(header: Text("scanner_instructions")) {
-                Button(action: { showCamera = true }) {
+                Button(action: beginCameraScan) {
                     Label("scan_from_camera", systemImage: "camera.fill")
                 }
                 .disabled(!UIImagePickerController.isSourceTypeAvailable(.camera))
-                Button(action: { showGalleryPicker = true }) {
+                Button(action: beginGalleryScan) {
                     Label("scan_from_gallery", systemImage: "photo.on.rectangle.angled")
                 }
             }
@@ -76,7 +76,7 @@ struct ScannerView: View {
             Button("go_to_premium") { showSubscription = true }
             Button("cancel", role: .cancel) { }
         } message: {
-            Text("ocr_limit_reached")
+            Text(LocalizedStringKey(OcrUsageManager.limitReachedMessageKey))
         }
         .sheet(isPresented: $showSubscription) {
             NavigationView {
@@ -90,13 +90,29 @@ struct ScannerView: View {
         }
     }
 
+    private func beginCameraScan() {
+        guard OcrUsageManager.canUse else {
+            showLimitAlert = true
+            return
+        }
+        showCamera = true
+    }
+
+    private func beginGalleryScan() {
+        guard OcrUsageManager.canUse else {
+            showLimitAlert = true
+            return
+        }
+        showGalleryPicker = true
+    }
+
     private func runOcr(on image: UIImage) {
-        if !OcrUsageManager.canUseOcr {
+        // Cuenta el intento (éxito o no) contra el cupo unificado.
+        guard OcrUsageManager.consume(.ocr) else {
             showLimitAlert = true
             selectedImage = nil
             return
         }
-        _ = OcrUsageManager.useOcr()
         isExtracting = true
         extractedNumbers = []
         Task {

@@ -8,6 +8,9 @@ Todos los cambios notables del proyecto DWhats! para iOS se documentan aquí.
 
 ### Añadido
 
+- **Freemium unificado** (`OcrUsageManager`): trial de 15 días con usos ilimitados; post-trial sin Premium, máximo 5 usos/mes compartidos entre OCR, pegar del portapapeles y abrir chat (número tecleado); Premium = ilimitado vía `SubscriptionService`.
+- Botón **pegar del portapapeles** en la pantalla principal; alerta de upgrade coherente (Ir a Premium) al agotar el cupo.
+- Cadenas es/en: `usage_limit_reached`, `trial_days_remaining`, `paste_from_clipboard`, `clipboard_empty`, `clipboard_no_number`.
 - **Plantillas:** flujo completo de gestión con archivos separados:
   - `TemplateFormView.swift`: formulario compartido (nombre, mensaje) y botón Guardar.
   - `TemplateCreateView.swift`: creación de plantilla.

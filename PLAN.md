@@ -64,7 +64,8 @@ Plan para implementar DWhats! en Swift/SwiftUI, a partir de la app Android en la
 - Galería: **PHPickerViewController** (o `UIImagePickerController`).
 - OCR: **Vision** (`VNRecognizeTextRequest`) con `CGImage`/`CVPixelBuffer`. Reutilizar la lógica de extracción de números (regex) de `ScannerActivity.extractPhoneNumbers` y validación.
 - Permisos: `NSCameraUsageDescription`, `NSPhotoLibraryUsageDescription` en `Info.plist`.
-- Límite de uso (5 gratis/mes) y diálogo de upgrade: equivalente a `OcrUsageManager`, `UpgradeDialogFragment`.
+- Límite de uso y diálogo de upgrade: equivalente a `OcrUsageManager`, `UpgradeDialogFragment`.
+- **Modelo freemium (producto):** trial completo 15 días (ilimitado); después, sin Premium, máximo **5 usos/mes** en total entre OCR, pegar/clipboard y teclear/abrir chat; Premium = ilimitado (`OcrUsageManager` + `SubscriptionService`).
 
 ### Fase 5 – Suscripciones (StoreKit 2)
 

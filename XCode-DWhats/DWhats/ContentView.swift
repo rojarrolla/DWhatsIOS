@@ -7,9 +7,18 @@
 
 import SwiftUI
 import CoreData
+import UIKit
+
+/// Origen del número en la pantalla principal (afecta el cupo freemium).
+private enum NumberEntrySource {
+    case typed
+    case clipboard
+}
 
 struct ContentView: View {
     @State private var numberText = ""
+    @State private var numberSource: NumberEntrySource = .typed
+    @State private var isApplyingPaste = false
     @State private var selectedCountry = CountryCodeData.getDefault()
     @State private var selectedTemplateObjectID: NSManagedObjectID?
     @State private var selectedTemplateName: String?
@@ -17,6 +26,7 @@ struct ContentView: View {
     @State private var showTemplatePicker = false
     @State private var alertMessage: String?
     @State private var showAlert = false
+    @State private var showLimitAlert = false
     @FocusState private var isNumberFieldFocused: Bool
     @State private var showHistory = false
     @State private var showTemplates = false
@@ -78,6 +88,17 @@ struct ContentView: View {
                             .keyboardType(.phonePad)
                             .foregroundColor(.primary)
                             .focused($isNumberFieldFocused)
+                            .onChange(of: numberText) { _ in
+                                // Edición manual → cuenta como tecleado (no clipboard).
+                                if !isApplyingPaste {
+                                    numberSource = .typed
+                                }
+                            }
+                        Button(action: pasteFromClipboard) {
+                            Image(systemName: "doc.on.clipboard")
+                                .foregroundColor(Color("BrandGreen"))
+                        }
+                        .accessibilityLabel(Text("paste_from_clipboard"))
                     }
                     .listRowBackground(Color("CardGreen"))
                 }
@@ -166,18 +187,43 @@ struct ContentView: View {
             } message: {
                 Text(LocalizedStringKey(alertMessage ?? ""))
             }
+            .alert("subscription_title", isPresented: $showLimitAlert) {
+                Button("go_to_premium") { showSubscription = true }
+                Button("cancel", role: .cancel) { }
+            } message: {
+                Text(LocalizedStringKey(OcrUsageManager.limitReachedMessageKey))
+            }
         }
         .navigationViewStyle(StackNavigationViewStyle())
     }
 
-    private func openChat() {
-        // Comprobar prueba gratuita / suscripción antes de permitir abrir chats
-        if !OcrUsageManager.canUseOcr {
-            alertMessage = "ocr_limit_reached"
+    private func pasteFromClipboard() {
+        guard OcrUsageManager.canUse else {
+            showLimitAlert = true
+            return
+        }
+        guard let raw = UIPasteboard.general.string?.trimmingCharacters(in: .whitespacesAndNewlines),
+              !raw.isEmpty else {
+            alertMessage = "clipboard_empty"
             showAlert = true
             return
         }
+        let digits = WhatsAppHelper.cleanPhoneNumber(raw)
+        guard !digits.isEmpty else {
+            alertMessage = "clipboard_no_number"
+            showAlert = true
+            return
+        }
+        isApplyingPaste = true
+        numberSource = .clipboard
+        numberText = digits
+        DispatchQueue.main.async {
+            numberSource = .clipboard
+            isApplyingPaste = false
+        }
+    }
 
+    private func openChat() {
         let n = numberText.trimmingCharacters(in: .whitespaces)
         guard !n.isEmpty else {
             alertMessage = "please_enter_number"
@@ -191,7 +237,11 @@ struct ContentView: View {
             return
         }
 
-        _ = OcrUsageManager.useOcr()
+        let kind: UsageKind = (numberSource == .clipboard) ? .clipboard : .typed
+        guard OcrUsageManager.consume(kind) else {
+            showLimitAlert = true
+            return
+        }
 
         let templateMessage = selectedTemplateObjectID.flatMap { id in
             MessageTemplateRepository.getByObjectID(viewContext, id: id)?.value(forKey: "message") as? String
@@ -204,14 +254,14 @@ struct ContentView: View {
                 MessageTemplateRepository.incrementUseCount(viewContext, template: obj)
             }
             numberText = ""
+            numberSource = .typed
             selectedTemplateObjectID = nil
             selectedTemplateName = nil
         case .invalidNumber:
             alertMessage = "error_invalid_number"
             showAlert = true
         case .limitReached:
-            alertMessage = "subscription_title"
-            showAlert = true
+            showLimitAlert = true
         case .error:
             alertMessage = "whatsapp_not_found"
             showAlert = true
