@@ -6,6 +6,12 @@ Todos los cambios notables del proyecto DWhats! para iOS se documentan aquí.
 
 ## [Unreleased]
 
+### Cambiado
+
+- **Color de marca:** `BrandGreen` / `AccentColor` pasan de verde WhatsApp (`#25D366`) a amarillo Mercado Libre (`#FFE600`); `CardGreen` con tinte cálido coherente.
+- Splash, barra de navegación, botón Abrir chat e icono AppIcon 1024×1024 usan el amarillo ML; texto/logo en negro para contraste.
+- Actualizados `ICON_SPECS.md` y README del icono.
+
 ### Añadido
 
 - **Freemium unificado** (`OcrUsageManager`): trial de 15 días con usos ilimitados; post-trial sin Premium, máximo 5 usos/mes compartidos entre OCR, pegar del portapapeles y abrir chat (número tecleado); Premium = ilimitado vía `SubscriptionService`.
